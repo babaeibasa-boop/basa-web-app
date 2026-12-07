@@ -267,7 +267,7 @@ function transactionDescription(type: string): string | null {
   if (normalized.includes("order") || normalized.includes("purchase") || normalized.includes("payment")) {
     return "خرید";
   }
-  return "نامشخص"
+  return "نامشخص";
 }
 
 function mapTransaction(row: unknown, index: number, amountInToman: boolean): CreditTransaction {
