@@ -139,7 +139,7 @@ describe("pinketCreditAdapter", () => {
       amount: 250_000,
       type: "PURCHASE",
       status: "SUCCESS",
-      description: "ثبت سفارش",
+      description: "خرید",
       occurredAt: new Date(1795996800000).toISOString(),
     });
     expect(page.items[1]?.type).toBe("REFUND");

@@ -252,8 +252,22 @@ function mapTransactionType(type: string, signedAmount: number): CreditTransacti
 function transactionDescription(type: string): string | null {
   const normalized = type.trim().toLowerCase();
   if (!normalized) return null;
-  if (normalized === "orderregistration") return "ثبت سفارش";
-  return type.trim();
+  if (normalized.includes("refund") || normalized.includes("return") || normalized.includes("cancel")) {
+    return "برگشت تراکنش";
+  }
+  if (normalized.includes("installment")) return "پرداخت قسط";
+  if (
+    normalized.includes("charge") ||
+    normalized.includes("deposit") ||
+    normalized.includes("topup") ||
+    normalized.includes("credit")
+  ) {
+    return "شارژ";
+  }
+  if (normalized.includes("order") || normalized.includes("purchase") || normalized.includes("payment")) {
+    return "خرید";
+  }
+  return "نامشخص"
 }
 
 function mapTransaction(row: unknown, index: number, amountInToman: boolean): CreditTransaction {
